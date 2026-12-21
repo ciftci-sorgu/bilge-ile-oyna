@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<title>Bilge ile Oyna</title>
+<title>Süper Kıvılcım</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Bilge"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#ffd166"><meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Kıvılcım"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#8edcf5"><meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;position:fixed;width:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-body{font:600 17px/1.35 ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",Nunito,system-ui,sans-serif;color:#2b2350;background:#ffd166}
+body{font:600 17px/1.35 ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",Nunito,system-ui,sans-serif;color:#2b2350;background:#8edcf5}
 svg{display:block;width:100%;height:100%;pointer-events:none;overflow:visible}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:4px solid #2b2350;outline-offset:3px}
@@ -34,12 +34,15 @@ button:focus-visible{outline:4px solid #2b2350;outline-offset:3px}
 .oy i{display:block;width:min(17vw,18vh);height:min(17vw,18vh);border-radius:26%;padding:11%;border:.9vmin solid #fff;box-shadow:0 1.3vmin 0 rgba(43,35,80,.22)}
 .oy:active i{transform:translateY(.9vmin);box-shadow:0 .3vmin 0 rgba(43,35,80,.22)}
 .oy span{background:#fff;border-radius:99px;padding:2px 14px}
-#cayir{position:relative;flex:none;height:9vmin;display:flex;justify-content:center;align-items:flex-end;gap:1vmin}#cayir div{width:8vmin;height:8vmin}
+#sekme{display:flex;gap:1.6vmin}#sekme button{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.6);border-radius:99px;padding:1vmin 2.4vmin 1vmin 1.4vmin;font-size:clamp(17px,3vmin,28px);min-height:56px}#sekme svg{width:clamp(38px,6.5vmin,60px);height:clamp(38px,6.5vmin,60px)}#sekme .on{background:#ffcb1f;box-shadow:0 .7vmin 0 #c98f00}
+#cayir{position:relative;flex:none;height:9vmin;display:flex;justify-content:center;align-items:flex-end;gap:1vmin}#cayir div{position:relative;width:8vmin;height:8vmin}#cayir b{position:absolute;right:-14%;top:-6%;min-width:24px;height:24px;border-radius:99px;background:#fff;font-size:15px;line-height:24px;text-align:center;padding:0 5px}
 @media(orientation:portrait){#oyunlar{grid-template-columns:repeat(3,auto);gap:2.4vh 5vw}.oy i{width:min(24vw,14vh);height:min(24vw,14vh)}#cayir div{width:7vmin;height:7vmin}}
+#oyunlar.ogren{grid-template-columns:repeat(3,auto)}.ogren .oy i{width:min(22vw,27vh);height:min(22vw,27vh)}
+@media(orientation:portrait){#ana h1{display:none}#sekme{flex:1;justify-content:center}#oyunlar.ogren{grid-template-columns:repeat(2,auto)}.ogren .oy i{width:min(36vw,19vh);height:min(36vw,19vh)}}
 /* oyun */
 #oyun{display:flex;flex-direction:column}
 #oyun header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
-#ilerle{display:flex;gap:10px}#ilerle svg{width:clamp(28px,5vmin,44px);height:clamp(28px,5vmin,44px)}#ilerle g{fill:rgba(255,255,255,.55);stroke:rgba(255,255,255,.55)}#ilerle .on g{fill:#ffcb1f;stroke:#ffcb1f}
+#ilerle{position:relative;display:flex;gap:1.4vmin;align-items:center;padding:0 clamp(58px,10.5vmin,92px)}#ilerle .kh,#ilerle .yr{position:absolute;top:50%;width:clamp(52px,9.5vmin,84px);height:clamp(52px,9.5vmin,84px);margin-top:calc(clamp(52px,9.5vmin,84px)/-2);z-index:2;transition:left .7s ease-out}#ilerle .kh svg,#ilerle .yr svg{width:100%;height:100%}#ilerle .yr{right:0}#ilerle svg{width:clamp(28px,5vmin,44px);height:clamp(28px,5vmin,44px)}#ilerle span g{fill:rgba(255,255,255,.55);stroke:rgba(255,255,255,.55)}#ilerle .on g{fill:#ffcb1f;stroke:#ffcb1f}
 #tekrar{width:76px;height:76px;padding:4px}#tekrar.k{animation:nab .5s infinite}#tekrar svg{width:60px;height:60px}
 #sahne{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:1vh}
 .sira{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2.4vmin}.sira.alt{align-items:flex-end}
@@ -71,10 +74,15 @@ button:focus-visible{outline:4px solid #2b2350;outline-offset:3px}
 .yatak{width:var(--w);flex:none}.yatak .uy{width:46%;margin:0 auto -9%}.yatak .uy svg{height:auto}.ortu{position:relative;width:100%;height:calc(var(--w)*.625)}.ortu .yuva .it{width:100%;height:100%}
 .gok{--b:min(17vw,21vh);position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden}.blk{position:absolute;top:0;width:var(--b);height:calc(var(--b)*1.2);animation:uc linear infinite;touch-action:none}.blk.pat svg{transform:scale(1.5);opacity:0;transition:.25s}
 @keyframes uc{from{transform:translateY(102vh)}to{transform:translateY(calc(var(--b)*-1.25))}}
-.yol{position:relative;touch-action:none;flex:none}.ydur{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)*-.5) 0 0 calc(var(--s)*-.5);pointer-events:none}
+
+.yaka:after{content:"";position:absolute;left:-12%;top:-12%;width:124%;height:124%;border-radius:50%;background:rgba(190,240,255,.35);border:.7vmin solid #fff}.yol{position:relative;touch-action:none;flex:none}.ydur{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)*-.5) 0 0 calc(var(--s)*-.5);pointer-events:none}
+.gri svg{filter:grayscale(1) brightness(1.15)}.kume{position:absolute;top:0;left:0;width:100%;height:100%;background:#fff;border-radius:22%;padding:8%}.yuva.dol .kume{opacity:.45}
 /* kutlama, uyku */
 #kutla,#uyku{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vh;text-align:center}
-#kutla{background:#36b8a6}#kutla .od{width:42vmin;height:42vmin;background:#fff;border-radius:50%;padding:8vmin;animation:hop .8s}
+#kutla{background:#6a5ae0}.sah{display:flex;align-items:flex-end;justify-content:center;gap:5vmin}.kahr{width:42vmin;height:42vmin;animation:gel .7s ease-out}
+#kutla #yaramaz{position:relative;display:block;width:36vmin;height:36vmin;margin:4vmin;background:none;box-shadow:none;border-radius:0}#kutla #yaramaz svg{width:100%;height:100%}#yaramaz i{position:absolute;left:-9%;top:-9%;width:118%;height:118%;border-radius:50%;background:rgba(190,240,255,.28);border:1vmin solid rgba(255,255,255,.85);box-shadow:inset 3vmin 3vmin 0 -1.4vmin rgba(255,255,255,.5);transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.6,1)}
+.v1 #yaramaz i{transform:scale(.4)}.v2 #yaramaz i{transform:scale(.72)}#kutla.v3 #yaramaz i{transform:none}.bit #yaramaz{animation:yuz 2.4s ease-in-out infinite}.bit .kas,.iyi .kas{display:none}
+#kutla .d{visibility:hidden}#kutla.bit .d{visibility:visible}@keyframes gel{from{transform:translateX(-90vw) rotate(-20deg)}}@keyframes yuz{50%{transform:translateY(-3vmin)}}
 #kutla .d{display:flex;gap:6vw}#kutla button{width:20vmin;height:20vmin;border-radius:50%;background:#ffcb1f;box-shadow:0 1.3vmin 0 #c98f00;display:grid;place-items:center}#kutla button svg{width:55%;height:55%}#kutla #evet2{background:#fff;box-shadow:0 1.3vmin 0 rgba(43,35,80,.25)}
 #uyku{background:#241c52;color:#fff}#uyku .m{width:44vmin;height:44vmin}#uyku h2{font-size:clamp(26px,5vmin,44px)}#uyku .yuv{position:absolute;right:20px;top:max(20px,env(safe-area-inset-top))}
 /* ebeveyn */
@@ -90,14 +98,14 @@ button:focus-visible{outline:4px solid #2b2350;outline-offset:3px}
 
 <section id="bas" class="ek">
   <div class="manzara"></div>
-  <div class="m"></div><h1>Bilge ile Oyna</h1>
+  <div class="m"></div><h1>Süper Kıvılcım</h1>
   <button id="git" aria-label="Başla"><svg viewBox="0 0 100 100"><path d="M24 14 84 50 24 86z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/></svg></button>
   <p id="kur" hidden>Uygulama olarak yüklemek için: Safari’de <b>Paylaş</b> düğmesine, sonra <b>Ana Ekrana Ekle</b>’ye dokunun.</p>
 </section>
 
 <section id="ana" class="ek" hidden>
   <div class="manzara"></div>
-  <header><button class="m" id="selam" aria-label="Bilge"></button><h1>Ne oynayalım?</h1>
+  <header><button class="m" id="selam" aria-label="Süper Kıvılcım"></button><h1>Görev seç!</h1><div id="sekme"></div>
   <button class="yuv ebvac" aria-label="Ebeveyn ayarları"><svg viewBox="0 0 100 100"><g fill="none" stroke="#2b2350" stroke-width="11" stroke-linecap="round"><path d="M10 26h80M10 50h80M10 74h80"/></g><circle cx="66" cy="26" r="11" fill="#2b2350"/><circle cx="32" cy="50" r="11" fill="#2b2350"/><circle cx="60" cy="74" r="11" fill="#2b2350"/></svg></button></header>
   <div id="oyunlar"></div><div id="cayir"></div>
 </section>
@@ -107,9 +115,9 @@ button:focus-visible{outline:4px solid #2b2350;outline-offset:3px}
   <main id="sahne"></main>
 </section>
 
-<section id="kutla" class="ek" hidden><div class="od"></div><div class="d"><button id="evet2" aria-label="Ana ekran"></button><button id="evet" aria-label="Yeniden oyna"><svg viewBox="0 0 100 100"><path d="M78 30A36 36 0 1 0 86 54" fill="none" stroke="#2b2350" stroke-width="13" stroke-linecap="round"/><path d="M88 8v32H56z" fill="#2b2350"/></svg></button></div></section>
+<section id="kutla" class="ek" hidden><div class="sah"><div class="kahr"></div><button id="yaramaz"></button></div><div class="d"><button id="evet2" aria-label="Ana ekran"></button><button id="evet" aria-label="Yeniden oyna"><svg viewBox="0 0 100 100"><path d="M78 30A36 36 0 1 0 86 54" fill="none" stroke="#2b2350" stroke-width="13" stroke-linecap="round"/><path d="M88 8v32H56z" fill="#2b2350"/></svg></button></div></section>
 
-<section id="uyku" class="ek" hidden><button class="yuv ebvac" aria-label="Ebeveyn ayarları"><svg viewBox="0 0 100 100"><path d="M28 46V32a22 22 0 0 1 44 0v14" fill="none" stroke="#2b2350" stroke-width="11"/><rect x="16" y="44" width="68" height="48" rx="12" fill="#2b2350"/></svg></button><div class="m"></div><h2>Bilge uyudu. Yarın yine oynarız!</h2></section>
+<section id="uyku" class="ek" hidden><button class="yuv ebvac" aria-label="Ebeveyn ayarları"><svg viewBox="0 0 100 100"><path d="M28 46V32a22 22 0 0 1 44 0v14" fill="none" stroke="#2b2350" stroke-width="11"/><rect x="16" y="44" width="68" height="48" rx="12" fill="#2b2350"/></svg></button><div class="m"></div><h2>Kıvılcım uyudu. Yarın yeni görevler var!</h2></section>
 
 <section id="ebv" class="ek" hidden><div></div></section>
 <script src="cizimler.js"></script><script src="oyunlar.js"></script>
