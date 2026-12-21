@@ -96,7 +96,7 @@ function kutla() {
 }
 function ana() {
   R = null; clearTimeout(sayac); if (sureDoldu()) return;
-  $('#cayir').innerHTML = K.od.map(o => `<div>${ciz(o)}</div>`).join(''); goster('ana'); soyle('Ne oynayalım?');
+  $('#cayir').innerHTML = K.od.map(o => `<div>${ciz(o)}</div>`).join(''); goster('ana'); if (guncelle()) return; soyle('Ne oynayalım?');
 }
 
 /* ---- süre sınırı ---- */
@@ -364,7 +364,7 @@ function kapi() {
   const e = $('#ebv>div'); e.innerHTML = `<div class="ust"><h2>Ebeveyn bölümü</h2><button class="dg bej" id="kapat">Kapat</button></div><p style="font-size:22px">${a} × ${b} kaç eder?</p><div class="kapi"></div>`;
   e.querySelector('.kapi').append(...kar([...s]).map(x => dug(x, '', '', () => x === d ? panel() : ebvKapat(), String(x)))); $('#kapat').onclick = ebvKapat; $('#ebv').hidden = false; $('#ebv').scrollTop = 0;
 }
-function ebvKapat() { $('#ebv').hidden = true; if (!$('#uyku').hidden || !$('#ana').hidden) ana(); }
+function ebvKapat() { $('#ebv').hidden = true; if (guncelle()) return; if (!$('#uyku').hidden || !$('#ana').hidden) ana(); }
 function panel() {
   if (K.gun !== bugun()) { K.gun = bugun(); K.sn = 0; }
   const e = $('#ebv>div');
@@ -373,7 +373,8 @@ function panel() {
   <div class="sat"><label for="sure">Günlük oyun süresi<small>Bugün ${Math.round(K.sn / 60)} dakika oynandı.</small></label><select id="sure">${[10, 15, 20, 30, 45, 0].map(x => `<option value="${x}" ${x === K.dk ? 'selected' : ''}>${x ? x + ' dakika' : 'Sınırsız'}</option>`).join('')}</select></div>
   <div class="sat"><label for="tavan">Zorluk sınırı<small>Oyunlar kendiliğinden en çok bu seviyeye kadar zorlaşır.</small></label><select id="tavan">${[[2, 'Kolay (1-2)'], [3, 'Orta (1-3)'], [5, 'Hepsi (1-5)']].map(([x, y]) => `<option value="${x}" ${x === K.tavan ? 'selected' : ''}>${y}</option>`).join('')}</select></div>
   <div class="sat"><span>Ses ve konuşma</span><button class="dg bej" id="sesd"></button></div>
-  <div class="sat"><span>Bugünün süresi</span><button class="dg bej" id="sif">Sıfırla</button></div></div>
+  <div class="sat"><span>Bugünün süresi</span><button class="dg bej" id="sif">Sıfırla</button></div>
+  <div class="sat"><span>Uygulama sürümü<small id="srm">Yeni sürümler kendiliğinden yüklenir.</small></span><button class="dg bej" id="dnt">Şimdi denetle</button></div></div>
   <div><h3>Oyunlar ve seviyeler</h3><p>Seviye kendiliğinden ayarlanır: dört tur hatasız geçerse artar, iki tur zorlanırsa düşer. İsterseniz elle değiştirin.</p><div id="sevl"></div></div>
   <div><h3>Uygulamadan çıkmasın isterseniz</h3><p>iPad’de Ayarlar › Erişilebilirlik › Güdümlü Erişim’i açın. Oyun açıkken üst düğmeye (ya da Ana Ekran düğmesine) üç kez basınca tablet bu uygulamada kilitli kalır.</p></div>
   <div><h3>Bilge konuşmuyorsa</h3><p>Tabletin sesini açın. Daha doğal bir ses için Ayarlar › Erişilebilirlik altındaki konuşma ayarlarından gelişmiş Türkçe sesi indirebilirsiniz.</p></div>`;
@@ -381,6 +382,8 @@ function panel() {
   $('#tavan').onchange = x => { K.tavan = +x.target.value; Object.values(K.g).forEach(s => s.sv = Math.min(s.sv, K.tavan)); kaydet(); l(); };
   const sy = () => $('#sesd').textContent = K.ses ? 'Açık' : 'Kapalı'; sy(); $('#sesd').onclick = () => { K.ses = !K.ses; if (!K.ses && 'speechSynthesis' in window) speechSynthesis.cancel(); kaydet(); sy(); };
   $('#sif').onclick = x => { K.sn = 0; kaydet(); x.target.textContent = 'Sıfırlandı'; }; $('#kapat').onclick = ebvKapat;
+  if (window.caches) caches.keys().then(k => { const v = k.filter(x => /^bilge-/.test(x)).map(x => +x.slice(6)); if (v.length && $('#srm')) $('#srm').textContent = `Sürüm ${Math.max(...v)}. Yeni sürümler kendiliğinden yüklenir.`; }).catch(() => { });
+  $('#dnt').onclick = async x => { const b = x.target; b.textContent = 'Bakılıyor…'; await denetle(); setTimeout(() => { if (yeniVar) { b.textContent = 'Yükleniyor…'; $('#ebv').hidden = true; guncelle() || ($('#ebv').hidden = false, b.textContent = 'Oyundan çıkınca yüklenecek'); } else b.textContent = navigator.onLine ? 'Uygulama güncel' : 'İnternet yok'; }, 3000); };
   const l = () => { $('#sevl').innerHTML = OYUN.map(g => { const s = ist(g.id); return `<div class="sat"><span>${g.ad}<small>${g.beceri}. ${s.tur ? `${s.tur} tur, ${s.ilk} tanesi hatasız` : 'Henüz oynanmadı'}</small></span><div class="sev"><button data-g="${g.id}" data-d="-1" aria-label="Seviyeyi düşür">−</button><b>${s.sv} / 5</b><button data-g="${g.id}" data-d="1" aria-label="Seviyeyi artır">+</button></div></div>`; }).join(''); };
   l(); $('#sevl').onclick = x => { const b = x.target.closest('button'); if (!b) return; const s = ist(b.dataset.g); s.sv = Math.min(5, Math.max(1, s.sv + +b.dataset.d)); s.ok = s.kotu = 0; kaydet(); l(); };
 }
@@ -394,4 +397,17 @@ document.addEventListener('pointerdown', sesAc, true);
 ['gesturestart', 'contextmenu', 'dblclick'].forEach(t => document.addEventListener(t, e => e.preventDefault()));
 document.addEventListener('visibilitychange', () => { if (document.hidden) { kaydet(); clearTimeout(sayac); 'speechSynthesis' in window && speechSynthesis.cancel(); } else if (R && !R.bitti) R.bekle(); });
 if (!(navigator.standalone || matchMedia('(display-mode: standalone)').matches)) $('#kur').hidden = false;
-if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker && navigator.serviceWorker.register('sw.js').catch(() => { });
+
+/* ---- otomatik güncelleme ----
+   Açılışta, uygulamaya dönünce ve saatte bir yeni sürüme bakılır. Yeni sürüm arka planda iner;
+   oyun bölünmesin diye yalnızca oyun dışındaki bir ekranda devreye girer. */
+let swKayit = null, yeniVar = false;
+const guncelle = () => { if (!yeniVar || !$('#oyun').hidden || !$('#kutla').hidden || !$('#ebv').hidden) return false; yeniVar = false; kaydet(); location.reload(); return true; };
+const denetle = () => swKayit ? swKayit.update().catch(() => { }) : Promise.resolve();
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  const eski = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (eski) { yeniVar = true; guncelle(); } });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(k => { swKayit = k; denetle(); }).catch(() => { });
+  setInterval(denetle, 3600000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !guncelle()) denetle(); });
+}
