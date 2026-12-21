@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Bilge ile Oyna</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bilge"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#ffd166"><meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;position:fixed;width:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{font:600 17px/1.35 ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",Nunito,system-ui,sans-serif;color:#2b2350;background:#ffd166}
+svg{display:block;width:100%;height:100%;pointer-events:none;overflow:visible}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #2b2350;outline-offset:3px}
+.ek{position:absolute;top:0;left:0;width:100%;height:100%;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+[hidden]{display:none!important}
+.manzara{position:absolute;top:0;left:0;width:100%;height:100%}
+/* başlangıç */
+#bas{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5vh;text-align:center}
+#bas .m{width:34vmin;height:34vmin;position:relative}#bas h1{font-size:clamp(34px,7vmin,64px);line-height:1.05;position:relative}
+#git{position:relative;width:24vmin;height:24vmin;border-radius:50%;background:#ef3e4e;box-shadow:0 1.6vmin 0 #b3202f;animation:nab 1.6s ease-in-out infinite}
+#git svg{width:56%;height:56%;margin:auto;transform:translateX(6%)}
+#kur{position:relative;background:#fff;border-radius:20px;padding:12px 18px;max-width:560px;font-size:16px}
+@keyframes nab{50%{transform:scale(1.06)}}
+/* ana ekran */
+#ana{display:flex;flex-direction:column}
+#ana header{position:relative;display:flex;align-items:center;gap:14px;height:11vmin;flex:none}
+#ana header .m{width:11vmin;height:11vmin;flex:none}#ana h1{font-size:clamp(26px,5vmin,46px);line-height:1.05;flex:1}
+.yuv{width:64px;height:64px;border-radius:50%;background:#fff;flex:none;display:grid;place-items:center;box-shadow:0 5px 0 rgba(43,35,80,.2)}
+.yuv svg{width:34px;height:34px}.yuv:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(43,35,80,.2)}
+#oyunlar{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,auto);gap:1.8vh 4vw;justify-content:center;align-content:center}
+.oy{display:flex;flex-direction:column;align-items:center;gap:.8vh;font-size:clamp(14px,2.3vmin,20px)}
+.oy i{display:block;width:min(17vw,18vh);height:min(17vw,18vh);border-radius:26%;padding:11%;border:.9vmin solid #fff;box-shadow:0 1.3vmin 0 rgba(43,35,80,.22)}
+.oy:active i{transform:translateY(.9vmin);box-shadow:0 .3vmin 0 rgba(43,35,80,.22)}
+.oy span{background:#fff;border-radius:99px;padding:2px 14px}
+#cayir{position:relative;flex:none;height:9vmin;display:flex;justify-content:center;align-items:flex-end;gap:1vmin}#cayir div{width:8vmin;height:8vmin}
+@media(orientation:portrait){#oyunlar{grid-template-columns:repeat(3,auto);gap:2.4vh 5vw}.oy i{width:min(24vw,14vh);height:min(24vw,14vh)}#cayir div{width:7vmin;height:7vmin}}
+/* oyun */
+#oyun{display:flex;flex-direction:column}
+#oyun header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+#ilerle{display:flex;gap:10px}#ilerle svg{width:clamp(28px,5vmin,44px);height:clamp(28px,5vmin,44px)}#ilerle g{fill:rgba(255,255,255,.55);stroke:rgba(255,255,255,.55)}#ilerle .on g{fill:#ffcb1f;stroke:#ffcb1f}
+#tekrar{width:76px;height:76px;padding:4px}#tekrar.k{animation:nab .5s infinite}#tekrar svg{width:60px;height:60px}
+#sahne{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:1vh}
+.sira{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2.4vmin}.sira.alt{align-items:flex-end}
+.it{width:var(--s);height:var(--s);flex:none;position:relative;display:block}
+.kart{background:#fff;border-radius:22%;padding:calc(var(--s)*.11);box-shadow:0 1vmin 0 rgba(43,35,80,.18)}
+.kart:active{transform:translateY(.6vmin)}
+.sur{touch-action:none;z-index:3;cursor:grab}.sur.tut{z-index:20;filter:none}.sur.tut>svg{transform:scale(1.12)}.sur.sec>svg{animation:nab .6s infinite}
+.golge{opacity:.32}.golge *{fill:#2b2350!important;stroke:#2b2350}.golge [fill=none]{fill:none!important}
+.yuva{position:relative;display:grid;place-items:center}.yuva>.golge{position:absolute;top:0;left:0;width:100%;height:100%}.yuva .it{width:100%;height:100%}
+.sal{animation:sal .45s ease-in-out 3}.hop{animation:hop .55s ease-out}
+@keyframes sal{25%{transform:rotate(-7deg) scale(1.08)}75%{transform:rotate(7deg) scale(1.08)}}
+@keyframes hop{40%{transform:scale(1.22)}}
+.yok{animation:yok .4s}@keyframes yok{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.bos{border:.9vmin dashed rgba(43,35,80,.45);border-radius:22%;display:grid;place-items:center;background:rgba(255,255,255,.35)}
+.cev{perspective:900px}.cev>div{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:20%;transition:transform .35s;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 .8vmin 0 rgba(43,35,80,.2)}
+.cev .on{background:#fff;padding:12%;transform:rotateY(180deg)}.cev .ark{background:#5f4bd0;padding:20%;border:.9vmin solid #fff}.cev.ac .on{transform:none}.cev.ac .ark{transform:rotateY(180deg)}.cev.bit{opacity:.75}
+.sepet{position:relative;width:var(--w);height:calc(var(--w)*.86);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px;padding:26% 6% 6%;border-radius:12% 12% 26% 26%;border:1vmin solid #fff}
+.sepet .et{position:absolute;top:-13%;left:50%;margin-left:-19%;width:38%;height:44%;background:#fff;border-radius:26%;padding:4%}
+.sepet .it{--s:calc(var(--w)*.25)!important}
+.say b{position:absolute;right:-6%;top:-6%;min-width:42%;height:42%;border-radius:99px;background:#2b2350;color:#fff;display:grid;place-items:center;font-size:calc(var(--s)*.26)}
+.rak{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;padding:4%;font-size:calc(var(--s)*.5);line-height:1;font-weight:800}
+.rak p{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;width:76%}.rak p i{width:calc(var(--s)*.085);height:calc(var(--s)*.085);border-radius:50%;background:#ef3e4e}
+.tab{display:grid;gap:1vmin;background:#fff;padding:1.6vmin;border-radius:3vmin}.tab .it{border-radius:1.6vmin}.tab .bos{border-radius:1.6vmin}
+.parca{overflow:hidden;border-radius:14%;box-shadow:0 0 0 .9vmin #fff,0 1.8vmin 0 rgba(43,35,80,.18)}.parca svg,.tab svg{overflow:hidden}
+.konf{position:fixed;width:5vmin;height:5vmin;z-index:50;pointer-events:none;transition:transform 1.3s cubic-bezier(.2,.7,.4,1),opacity 1.3s;}
+#oyun header{position:relative;z-index:5}
+.balonc{background:#fff;border-radius:50%;padding:calc(var(--s)*.16)}.balonc:before,.balonc:after{content:"";position:absolute;background:#fff;border-radius:50%;width:16%;height:16%;left:-7%;bottom:4%}.balonc:after{width:9%;height:9%;left:-18%;bottom:-6%}
+.tabak{display:flex;gap:1.5vmin;background:#fff;border-radius:99px;padding:2vmin 4vmin}.tabak .bos .it{width:100%;height:100%}
+.yatak{width:var(--w);flex:none}.yatak .uy{width:46%;margin:0 auto -9%}.yatak .uy svg{height:auto}.ortu{position:relative;width:100%;height:calc(var(--w)*.625)}.ortu .yuva .it{width:100%;height:100%}
+.gok{--b:min(17vw,21vh);position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden}.blk{position:absolute;top:0;width:var(--b);height:calc(var(--b)*1.2);animation:uc linear infinite;touch-action:none}.blk.pat svg{transform:scale(1.5);opacity:0;transition:.25s}
+@keyframes uc{from{transform:translateY(102vh)}to{transform:translateY(calc(var(--b)*-1.25))}}
+.yol{position:relative;touch-action:none;flex:none}.ydur{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)*-.5) 0 0 calc(var(--s)*-.5);pointer-events:none}
+/* kutlama, uyku */
+#kutla,#uyku{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vh;text-align:center}
+#kutla{background:#36b8a6}#kutla .od{width:42vmin;height:42vmin;background:#fff;border-radius:50%;padding:8vmin;animation:hop .8s}
+#kutla .d{display:flex;gap:6vw}#kutla button{width:20vmin;height:20vmin;border-radius:50%;background:#ffcb1f;box-shadow:0 1.3vmin 0 #c98f00;display:grid;place-items:center}#kutla button svg{width:55%;height:55%}#kutla #evet2{background:#fff;box-shadow:0 1.3vmin 0 rgba(43,35,80,.25)}
+#uyku{background:#241c52;color:#fff}#uyku .m{width:44vmin;height:44vmin}#uyku h2{font-size:clamp(26px,5vmin,44px)}#uyku .yuv{position:absolute;right:20px;top:max(20px,env(safe-area-inset-top))}
+/* ebeveyn */
+#ebv{background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:60}
+#ebv>div{max-width:760px;margin:auto;display:grid;gap:20px;padding-bottom:40px}#ebv h2{font-size:32px}#ebv h3{font-size:20px;margin-bottom:6px}#ebv p,#ebv li{font-weight:500}
+.kapi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.kapi button,.dg{background:#ffcb1f;border-radius:16px;min-height:52px;padding:8px 18px;font-size:19px}
+.sat{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-top:2px solid #ece9f7;padding:10px 0}.sat small{display:block;font-weight:500;font-size:14px;color:#5b5480}
+.sev{display:flex;align-items:center;gap:8px}.sev button{width:46px;height:46px;border-radius:14px;background:#ece9f7;font-size:24px}.sev b{min-width:62px;text-align:center}
+#ad,#sure,#tavan{font:inherit;border:2px solid #b9b2dc;border-radius:14px;padding:11px 14px;width:220px;max-width:100%;color:inherit;background:#fff;-webkit-user-select:text;user-select:text}
+#ebv .ust{display:flex;justify-content:space-between;align-items:center;gap:12px}.dg.bej{background:#ece9f7}
+@media (prefers-reduced-motion:reduce){#git,.hop,#kutla .od{animation:none}}
+</style></head><body>
+
+<section id="bas" class="ek">
+  <div class="manzara"></div>
+  <div class="m"></div><h1>Bilge ile Oyna</h1>
+  <button id="git" aria-label="Başla"><svg viewBox="0 0 100 100"><path d="M24 14 84 50 24 86z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/></svg></button>
+  <p id="kur" hidden>Uygulama olarak yüklemek için: Safari’de <b>Paylaş</b> düğmesine, sonra <b>Ana Ekrana Ekle</b>’ye dokunun.</p>
+</section>
+
+<section id="ana" class="ek" hidden>
+  <div class="manzara"></div>
+  <header><button class="m" id="selam" aria-label="Bilge"></button><h1>Ne oynayalım?</h1>
+  <button class="yuv ebvac" aria-label="Ebeveyn ayarları"><svg viewBox="0 0 100 100"><g fill="none" stroke="#2b2350" stroke-width="11" stroke-linecap="round"><path d="M10 26h80M10 50h80M10 74h80"/></g><circle cx="66" cy="26" r="11" fill="#2b2350"/><circle cx="32" cy="50" r="11" fill="#2b2350"/><circle cx="60" cy="74" r="11" fill="#2b2350"/></svg></button></header>
+  <div id="oyunlar"></div><div id="cayir"></div>
+</section>
+
+<section id="oyun" class="ek" hidden>
+  <header><button class="yuv" id="eve" aria-label="Ana ekran"></button><div id="ilerle"></div><button class="yuv" id="tekrar" aria-label="Tekrar söyle"></button></header>
+  <main id="sahne"></main>
+</section>
+
+<section id="kutla" class="ek" hidden><div class="od"></div><div class="d"><button id="evet2" aria-label="Ana ekran"></button><button id="evet" aria-label="Yeniden oyna"><svg viewBox="0 0 100 100"><path d="M78 30A36 36 0 1 0 86 54" fill="none" stroke="#2b2350" stroke-width="13" stroke-linecap="round"/><path d="M88 8v32H56z" fill="#2b2350"/></svg></button></div></section>
+
+<section id="uyku" class="ek" hidden><button class="yuv ebvac" aria-label="Ebeveyn ayarları"><svg viewBox="0 0 100 100"><path d="M28 46V32a22 22 0 0 1 44 0v14" fill="none" stroke="#2b2350" stroke-width="11"/><rect x="16" y="44" width="68" height="48" rx="12" fill="#2b2350"/></svg></button><div class="m"></div><h2>Bilge uyudu. Yarın yine oynarız!</h2></section>
+
+<section id="ebv" class="ek" hidden><div></div></section>
+<script src="cizimler.js"></script><script src="oyunlar.js"></script>
+</body></html>
