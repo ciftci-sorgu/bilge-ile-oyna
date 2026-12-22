@@ -29,8 +29,8 @@ function kay(f1, f2, u = .3, t = 0, v = .14, tip = 'sine') {
   o.type = tip; o.frequency.setValueAtTime(f1, z); o.frequency.exponentialRampToValueAtTime(f2, z + u); g.gain.setValueAtTime(v, z); g.gain.exponentialRampToValueAtTime(.001, z + u); o.connect(g).connect(AC.destination); o.start(z); o.stop(z + u + .02);
 }
 Object.assign(ses, { vin: () => kay(250, 1100, .45, 0, .1), boing: () => kay(180, 620, .22), pat: () => kay(900, 120, .1, 0, .22, 'triangle'), hihi: () => [0, .11, .22, .33].forEach((t, i) => kay(620 + i * 60, 880 + i * 60, .08, t, .13)), hup: () => { kay(500, 160, .18, 0, .2); kay(160, 420, .14, .2, .16); } });
-let trSes = null;
-const sesBul = () => { try { const v = speechSynthesis.getVoices().filter(x => /^tr/i.test(x.lang)); trSes = v.find(x => /enhanced|premium|geliş/i.test(x.name)) || v[0] || null; } catch (e) { } };
+let trSes = null, enSes = null;
+const sesBul = () => { try { const v = speechSynthesis.getVoices().filter(x => /^tr/i.test(x.lang)); const w = speechSynthesis.getVoices().filter(x => /^en[-_](US|GB)/i.test(x.lang)); enSes = w.find(x => /enhanced|premium/i.test(x.name)) || w.find(x => /samantha|daniel|karen|google us/i.test(x.name)) || w[0] || null; trSes = v.find(x => /enhanced|premium|geliş/i.test(x.name)) || v[0] || null; } catch (e) { } };
 if ('speechSynthesis' in window) { sesBul(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', sesBul); }
 // Konuşur; bitince (ya da süre dolunca) sonra() bir kez çağrılır
 function soyle(m, sonra) {
@@ -38,8 +38,11 @@ function soyle(m, sonra) {
   const son = () => { if (bitti) return; bitti = true; if (no === konus) $('#tekrar').classList.remove('k'); sonra && sonra(); };
   if (!K.ses || !('speechSynthesis' in window)) { setTimeout(son, 1100); return; }
   try {
-    speechSynthesis.cancel(); const u = tutU = new SpeechSynthesisUtterance(m); u.lang = 'tr-TR'; if (trSes) u.voice = trSes; u.rate = .88; u.pitch = 1.15;
-    u.onstart = () => no === konus && $('#tekrar').classList.add('k'); u.onend = u.onerror = son; speechSynthesis.speak(u);
+    speechSynthesis.cancel(); const p = m.split(/(\{en\|[^}]*\})/).map(x => x.trim()).filter(x => /[\p{L}\d]/u.test(x));
+    tutU = p.map((x, i) => {
+      const en = x.startsWith('{en|'), u = new SpeechSynthesisUtterance(en ? x.slice(4, -1) : x); u.lang = en ? 'en-US' : 'tr-TR'; const v = en ? enSes : trSes; if (v) u.voice = v; u.rate = en ? .78 : .88; u.pitch = 1.15;
+      if (!i) u.onstart = () => no === konus && $('#tekrar').classList.add('k'); if (i === p.length - 1) u.onend = son; u.onerror = son; speechSynthesis.speak(u); return u;
+    });
   } catch (e) { }
   setTimeout(son, 1500 + m.length * 95);
 }
@@ -66,7 +69,7 @@ function baslat(id) {
 function tur_() {
   if (sureDoldu()) return;
   if (O.liste) { O.g = O.liste[O.adim]; $('#oyun').style.background = O.g.zemin; }
-  const g = O.g, st = $('#sahne'), mola = g.bol === 2; clearTimeout(sayac); st.innerHTML = '';
+  const g = O.g, st = $('#sahne'), mola = g.bol === 2 || g.serbest; clearTimeout(sayac); st.innerHTML = '';
   $('#ilerle').innerHTML = `<div class="kh can" style="left:${O.adim / adimSay(g) * 78}%">${svg(KAHRAMAN)}</div><div class="yr">${svg(Y[O.y].s)}</div>` + Array.from({ length: adimSay(g) }, (_, i) => `<span class="${i < O.adim ? 'on' : ''}">${svg('<g>' + SEKIL.yildiz[1] + '</g>')}</span>`).join('');
   const r = R = {
     sv: mola ? 1 : ist(g.id).sv, hata: 0, bitti: false, ipucu: () => [], tolerans: 1,
@@ -75,7 +78,7 @@ function tur_() {
     goster() { [].concat(r.ipucu()).forEach(e => e && canlandir(e, 'sal')); },
     bekle() { clearTimeout(sayac); sayac = setTimeout(() => { if (!r.canli()) return; r.goster(); soyle(sonSoz); r.bekle(); }, 14000); },
     kazan(m) {
-      if (!r.canli()) return; r.bitti = true; clearTimeout(sayac); mola || olc(g.id, r); O.adim++; canlandir($('#ilerle .kh'), 'kos'); O.adim < O.n && gecis(); ses.dogru(); $('#ilerle .kh').style.left = O.adim / adimSay(g) * 78 + '%'; canlandir($('#ilerle .yr'), 'yok'); konfeti(O.adim === adimSay(g) ? 26 : 10);
+      if (!r.canli()) return; r.bitti = true; clearTimeout(sayac); mola || olc(g.id, r); O.adim++; canlandir($('#ilerle .kh'), 'kos'); O.adim < O.n && g.bol !== 4 && gecis(); ses.dogru(); $('#ilerle .kh').style.left = O.adim / adimSay(g) * 78 + '%'; canlandir($('#ilerle .yr'), 'yok'); konfeti(O.adim === adimSay(g) ? 26 : 10);
       const y = $$('#ilerle span')[O.adim - 1]; if (y) { y.className = 'on hop'; }
       soyle(m || ovgu(), () => setTimeout(() => { if (R !== r) return; O.adim >= adimSay(g) ? kutla() : tur_(); }, 350));
     }
@@ -423,15 +426,17 @@ const OYUN = [
 const SIRA = ['iliski', 'desen', 'balon', 'yol', 'golge', 'sepet', 'say', 'farkli', 'parca', 'boyut', 'oruntu', 'hafiza'];
 OYUN.sort((a, b) => (a.bol || 0) - (b.bol || 0) || SIRA.indexOf(a.id) - SIRA.indexOf(b.id));
 const TILE = ['#ff9f1c', '#6d58d6', '#4db8ee', '#4aa84f', '#2f86d6', '#1fa99a', '#e85d9e', '#f2b51d', '#ef6351', '#3b6fe0', '#8b5cf0', '#d6457a'];
-const OR = { meslek: '#ff8a1f', sekil: '#1fa99a', sayi: '#f2b51d', renk: '#7a5be0', hayvan: '#4aa84f', duygu: '#e85d9e' };
+const OR = { meslek: '#ff8a1f', sekil: '#1fa99a', sayi: '#f2b51d', renk: '#7a5be0', hayvan: '#4aa84f', duygu: '#e85d9e', en_renk: '#7a5be0', en_sayi: '#f2b51d', en_hayvan: '#4aa84f', en_yemek: '#ef6351', en_meslek: '#ff8a1f', en_esya: '#2f86d6', en_eylem: '#e85d9e', en_cumle: '#1fa99a', nokta: '#5a4bd0', cizgi: '#2f86d6', sekilciz: '#1fa99a', rakamciz: '#f2b51d', harfciz: '#ef6351', serbest: '#e85d9e' };
+// Konuşma balonu ve kalem sekme resimleri
+const BAYRAKSIZ = `<path d="M14 12h72q10 0 10 10v40q0 10-10 10H48L26 92V72H14Q4 72 4 62V22q0-10 10-10z" fill="#2f7df0"/><path d="M22 58 34 26h6l12 32M27 46h20" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><path d="M62 26v32h8q12 0 12-9 0-7-9-8 7-1 7-8 0-7-10-7z" fill="none" stroke="#ffcb1f" stroke-width="7"/>`, KALEM = `<g transform="rotate(40 50 50)"><path d="M38 8h24v12H38z" fill="#ff7ab0"/><path d="M38 20h24v8H38z" fill="#c9d3ea"/><path d="M38 28h24v44H38z" fill="#ffcb1f"/><path d="M46 28h8v44h-8z" fill="#ffe27a"/><path d="M38 72h24L50 98z" fill="#ffe0b8"/><path d="M45 88h10l-5 10z" fill="#2b2350"/></g>`;
 let bolum = 'm'; // m: macera, 0: zekâ, 1: öğren
 function menu(b) {
-  bolum = b; const d = $('#oyunlar'); d.className = b === 'm' ? 'mac' : b ? 'ogren' : ''; d.innerHTML = ''; $('#cayir').hidden = $('#selam').hidden = b === 'm';
-  $$('#sekme button').forEach((x, i) => { const on = ['m', 0, 1][i] === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+  bolum = b; const d = $('#oyunlar'); d.className = b === 'm' ? 'mac' : b === 3 ? 'ogren dort' : b ? 'ogren' : ''; d.innerHTML = ''; $('#cayir').hidden = $('#selam').hidden = b === 'm';
+  $$('#sekme button').forEach((x, i) => { const on = ['m', 0, 1, 3, 4][i] === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
   if (b === 'm') return maceraEkrani(d);
   d.append(...OYUN.filter(g => (g.bol || 0) === b).map((g, i) => dug(`<i style="background:${OR[g.id] || TILE[i]}">${svg(g.ikon)}</i><span>${g.ad}</span>`, 'oy', '', () => { ses.tik(); baslat(g.id); }, g.ad)));
 }
-$('#sekme').append(...[['m', 'Macera', svg(KAHRAMAN)], [0, 'Zekâ', svg(kucuk(sekilIc('kare', 'mavi'), 0, 0, .5) + kucuk(sekilIc('daire', 'kirmizi'), 50, 0, .5) + kucuk(sekilIc('ucgen', 'yesil'), 25, 48, .5))], [1, 'Öğren', svg(C.doktor.s)]].map(([k, ad, ic]) => dug(ic + `<b>${ad}</b>`, '', '', () => { ses.tik(); menu(k); }, ad)));
+$('#sekme').append(...[['m', 'Macera', svg(KAHRAMAN)], [0, 'Zekâ', svg(kucuk(sekilIc('kare', 'mavi'), 0, 0, .5) + kucuk(sekilIc('daire', 'kirmizi'), 50, 0, .5) + kucuk(sekilIc('ucgen', 'yesil'), 25, 48, .5))], [1, 'Öğren', svg(C.doktor.s)], [3, 'İngilizce', svg(BAYRAKSIZ)], [4, 'Çiz', svg(KALEM)]].map(([k, ad, ic]) => dug(ic + `<b>${ad}</b>`, '', '', () => { ses.tik(); menu(k); }, ad)));
 
 /* ---- ebeveyn bölümü ---- */
 function kapi() {
@@ -459,7 +464,7 @@ function panel() {
   $('#sif').onclick = x => { K.sn = 0; kaydet(); x.target.textContent = 'Sıfırlandı'; }; $('#kapat').onclick = ebvKapat;
   if (window.caches) caches.keys().then(k => { const v = k.filter(x => /^bilge-/.test(x)).map(x => +x.slice(6)); if (v.length && $('#srm')) $('#srm').textContent = `Sürüm ${Math.max(...v)}. Yeni sürümler kendiliğinden yüklenir.`; }).catch(() => { });
   $('#dnt').onclick = async x => { const b = x.target; b.textContent = 'Bakılıyor…'; await denetle(); setTimeout(() => { if (yeniVar) { b.textContent = 'Yükleniyor…'; $('#ebv').hidden = true; guncelle() || ($('#ebv').hidden = false, b.textContent = 'Oyundan çıkınca yüklenecek'); } else b.textContent = navigator.onLine ? 'Uygulama güncel' : 'İnternet yok'; }, 3000); };
-  const l = () => { $('#sevl').innerHTML = OYUN.filter(g => g.bol !== 2).map(g => { const s = ist(g.id); return `<div class="sat"><span>${g.ad}<small>${g.beceri}. ${s.tur ? `${s.tur} tur, ${s.ilk} tanesi hatasız` : 'Henüz oynanmadı'}</small></span><div class="sev"><button data-g="${g.id}" data-d="-1" aria-label="Seviyeyi düşür">−</button><b>${s.sv} / 5</b><button data-g="${g.id}" data-d="1" aria-label="Seviyeyi artır">+</button></div></div>`; }).join(''); };
+  const l = () => { $('#sevl').innerHTML = OYUN.filter(g => g.bol !== 2 && !g.serbest).map(g => { const s = ist(g.id); return `<div class="sat"><span>${g.ad}<small>${g.beceri}. ${s.tur ? `${s.tur} tur, ${s.ilk} tanesi hatasız` : 'Henüz oynanmadı'}</small></span><div class="sev"><button data-g="${g.id}" data-d="-1" aria-label="Seviyeyi düşür">−</button><b>${s.sv} / 5</b><button data-g="${g.id}" data-d="1" aria-label="Seviyeyi artır">+</button></div></div>`; }).join(''); };
   l(); $('#sevl').onclick = x => { const b = x.target.closest('button'); if (!b) return; const s = ist(b.dataset.g); s.sv = Math.min(5, Math.max(1, s.sv + +b.dataset.d)); s.ok = s.kotu = 0; kaydet(); l(); };
 }
 

@@ -103,6 +103,15 @@ button:focus-visible{outline:4px solid #2b2350;outline-offset:3px}
 .gecs{position:fixed;width:30vmin;height:30vmin;z-index:40;pointer-events:none;left:0}.gecs.uca{top:32vh;animation:uca 1.4s linear forwards}.gecs.kosa{bottom:1vh;animation:kosa 1.5s linear forwards}.gecs.tak{left:50%;margin-left:-15vmin;bottom:-32vmin;animation:tak 1.3s ease-in-out forwards}
 @keyframes uca{from{transform:translateX(-35vw) rotate(18deg)}50%{transform:translate(45vw,-12vh) rotate(10deg)}to{transform:translate(112vw,-26vh) rotate(6deg)}}@keyframes kosa{from{transform:translateX(-35vw)}to{transform:translateX(112vw)}}@keyframes tak{50%{transform:translateY(-68vh) rotate(180deg)}to{transform:rotate(360deg)}}
 body[data-ds=yildiz] .ds.yildiz,body[data-ds=benek] .ds.benek,body[data-ds=serit] .ds.serit{display:inline}
+#oyunlar.dort{grid-template-columns:repeat(4,auto)}.dort .oy i{width:min(18vw,27vh);height:min(18vw,27vh)}
+#sekme{gap:1.1vmin}#sekme button{flex-direction:column;gap:0;border-radius:3vmin;padding:.7vmin 1.8vmin;font-size:clamp(14px,2.2vmin,21px);min-width:clamp(62px,11.5vmin,118px)}#sekme svg{width:clamp(34px,6vmin,56px);height:clamp(34px,6vmin,56px)}#ana header{height:auto;min-height:11vmin}
+@media(orientation:portrait){#oyunlar.dort{grid-template-columns:repeat(2,auto)}.dort .oy i{width:min(34vw,14.5vh);height:min(34vw,14.5vh)}#ana header{gap:8px}#ana #selam{display:none}}
+.kart .soz{position:absolute;left:50%;bottom:-7%;transform:translateX(-50%);background:#2b2350;color:#fff;border-radius:99px;padding:.3vmin 2.2vmin;font-size:clamp(18px,3.6vmin,34px);white-space:nowrap;z-index:3}
+.dngu>svg{animation-duration:1.1s!important;animation-iteration-count:infinite!important}
+/* çizim oyunları */
+.ciz{position:relative;touch-action:none;flex:none}.ciz .klm{position:absolute;width:13vmin;height:13vmin;margin:-11.500vmin 0 0 -2vmin;pointer-events:none}.ciz .boyan{opacity:0;transition:opacity .7s}.ciz.tamam .boyan{opacity:1}.ciz.tamam .klvz{opacity:0}.ciz .nab{animation:nokta .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}@keyframes nokta{to{transform:scale(1.45)}}
+.tuv{position:relative;flex:1;width:100%;min-height:0;background:#fff;border-radius:3vmin;overflow:hidden;touch-action:none}.tuv canvas{position:absolute;top:0;left:0;width:100%;height:100%}
+.alet{display:flex;flex-wrap:wrap;justify-content:center;gap:1.4vmin;flex:none;padding-top:1vh}.alet button{width:clamp(48px,9vmin,86px);height:clamp(48px,9vmin,86px);border-radius:50%;border:.8vmin solid #fff}.alet .on{transform:scale(1.18);border-color:#2b2350}.alet svg{width:70%;height:70%;margin:auto}
 /* macera ekranı */
 #oyunlar.mac{display:flex;flex-wrap:wrap;gap:2vh 9vw;align-items:center;justify-content:center;align-content:center}
 #mkah{width:46vmin;height:46vmin}#mbas{position:relative;width:38vmin;height:38vmin;border-radius:50%;background:#ef3e4e;box-shadow:0 2vmin 0 #b3202f;animation:nab 1.6s ease-in-out infinite}#mbas>svg{width:46%;height:46%;margin:auto;transform:translateX(7%)}#mbas div{position:absolute;right:-12%;top:-14%;width:46%;height:46%;animation:kafa .7s ease-in-out infinite alternate}
@@ -150,5 +159,5 @@ body[data-ds=yildiz] .ds.yildiz,body[data-ds=benek] .ds.benek,body[data-ds=serit
 <section id="uyku" class="ek" hidden><button class="yuv ebvac" aria-label="Ebeveyn ayarları"><svg viewBox="0 0 100 100"><path d="M28 46V32a22 22 0 0 1 44 0v14" fill="none" stroke="#2b2350" stroke-width="11"/><rect x="16" y="44" width="68" height="48" rx="12" fill="#2b2350"/></svg></button><div class="m"></div><h2>Kıvılcım uyudu. Yarın yeni görevler var!</h2></section>
 
 <section id="ebv" class="ek" hidden><div></div></section>
-<script src="cizimler.js"></script><script src="oyunlar.js"></script><script src="macera.js"></script>
+<script src="cizimler.js"></script><script src="oyunlar.js"></script><script src="ingilizce.js"></script><script src="cizgi.js"></script><script src="macera.js"></script>
 </body></html>

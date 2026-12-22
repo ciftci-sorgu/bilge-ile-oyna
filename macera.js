@@ -23,10 +23,10 @@ function gecis() {
 }
 
 /* ---- macera ---- */
-const TURU = { dokun: ['farkli', 'parca', 'oruntu', 'meslek', 'hayvan', 'renk', 'duygu', 'sayi'], tasi: ['iliski', 'desen', 'golge', 'sepet', 'say', 'boyut', 'sekil'], hareket: ['balon', 'yol', 'hafiza'], mola: ['ucus', 'zipla', 'davul'] };
+const TURU = { dokun: ['farkli', 'parca', 'oruntu', 'meslek', 'hayvan', 'renk', 'duygu', 'sayi'], tasi: ['iliski', 'desen', 'golge', 'sepet', 'say', 'boyut', 'sekil'], hareket: ['balon', 'yol', 'hafiza'], mola: ['ucus', 'zipla', 'davul'], ing: ['en_renk', 'en_sayi', 'en_hayvan', 'en_yemek', 'en_meslek', 'en_esya', 'en_eylem', 'en_cumle'], ciz: ['nokta', 'cizgi', 'sekilciz', 'rakamciz', 'harfciz'] };
 function macera() {
   if (sureDoldu()) return; const sc = t => { const a = TURU[t].filter(x => !K.sonM.includes(x) && !L.includes(x)), x = sec(a.length ? a : TURU[t].filter(x => !L.includes(x))); L.push(x); }, L = [];
-  sc('dokun'); sc('tasi'); sc('mola'); sc('hareket'); sc(sec(['dokun', 'tasi'])); K.sonM = K.sonM.concat(L).slice(-9); kaydet();
+  sc('dokun'); sc('ing'); sc('mola'); sc(sec(['ciz', 'ciz', 'hareket'])); sc(sec(['tasi', 'tasi', 'dokun'])); K.sonM = K.sonM.concat(L).slice(-14); kaydet();
   const liste = L.map(id => OYUN.find(g => g.id === id)); secili = null; O = { liste, g: liste[0], adim: 0, n: L.length, y: gununYar(), kul: [] }; goster('oyun'); tur_();
 }
 function maceraEkrani(d) {
