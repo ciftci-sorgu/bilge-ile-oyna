@@ -426,12 +426,12 @@ const OYUN = [
 const SIRA = ['iliski', 'desen', 'balon', 'yol', 'golge', 'sepet', 'say', 'farkli', 'parca', 'boyut', 'oruntu', 'hafiza'];
 OYUN.sort((a, b) => (a.bol || 0) - (b.bol || 0) || SIRA.indexOf(a.id) - SIRA.indexOf(b.id));
 const TILE = ['#ff9f1c', '#6d58d6', '#4db8ee', '#4aa84f', '#2f86d6', '#1fa99a', '#e85d9e', '#f2b51d', '#ef6351', '#3b6fe0', '#8b5cf0', '#d6457a'];
-const OR = { meslek: '#ff8a1f', sekil: '#1fa99a', sayi: '#f2b51d', renk: '#7a5be0', hayvan: '#4aa84f', duygu: '#e85d9e', en_renk: '#7a5be0', en_sayi: '#f2b51d', en_hayvan: '#4aa84f', en_yemek: '#ef6351', en_meslek: '#ff8a1f', en_esya: '#2f86d6', en_eylem: '#e85d9e', en_cumle: '#1fa99a', nokta: '#5a4bd0', cizgi: '#2f86d6', sekilciz: '#1fa99a', rakamciz: '#f2b51d', harfciz: '#ef6351', serbest: '#e85d9e' };
+const OR = { meslek: '#ff8a1f', sekil: '#1fa99a', sayi: '#f2b51d', renk: '#7a5be0', hayvan: '#4aa84f', duygu: '#e85d9e', dis: '#29a7b8', en_renk: '#7a5be0', en_sayi: '#f2b51d', en_hayvan: '#4aa84f', en_yemek: '#ef6351', en_meslek: '#ff8a1f', en_esya: '#2f86d6', en_eylem: '#e85d9e', en_cumle: '#1fa99a', nokta: '#5a4bd0', cizgi: '#2f86d6', sekilciz: '#1fa99a', rakamciz: '#f2b51d', harfciz: '#ef6351', serbest: '#e85d9e' };
 // Konuşma balonu ve kalem sekme resimleri
 const BAYRAKSIZ = `<path d="M14 12h72q10 0 10 10v40q0 10-10 10H48L26 92V72H14Q4 72 4 62V22q0-10 10-10z" fill="#2f7df0"/><path d="M22 58 34 26h6l12 32M27 46h20" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><path d="M62 26v32h8q12 0 12-9 0-7-9-8 7-1 7-8 0-7-10-7z" fill="none" stroke="#ffcb1f" stroke-width="7"/>`, KALEM = `<g transform="rotate(40 50 50)"><path d="M38 8h24v12H38z" fill="#ff7ab0"/><path d="M38 20h24v8H38z" fill="#c9d3ea"/><path d="M38 28h24v44H38z" fill="#ffcb1f"/><path d="M46 28h8v44h-8z" fill="#ffe27a"/><path d="M38 72h24L50 98z" fill="#ffe0b8"/><path d="M45 88h10l-5 10z" fill="#2b2350"/></g>`;
 let bolum = 'm'; // m: macera, 0: zekâ, 1: öğren
 function menu(b) {
-  bolum = b; const d = $('#oyunlar'); d.className = b === 'm' ? 'mac' : b === 3 ? 'ogren dort' : b ? 'ogren' : ''; d.innerHTML = ''; $('#cayir').hidden = $('#selam').hidden = b === 'm';
+  bolum = b; const d = $('#oyunlar'); d.className = b === 'm' ? 'mac' : b === 3 || b === 1 ? 'ogren dort' : b ? 'ogren' : ''; d.innerHTML = ''; $('#cayir').hidden = $('#selam').hidden = b === 'm';
   $$('#sekme button').forEach((x, i) => { const on = ['m', 0, 1, 3, 4][i] === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
   if (b === 'm') return maceraEkrani(d);
   d.append(...OYUN.filter(g => (g.bol || 0) === b).map((g, i) => dug(`<i style="background:${OR[g.id] || TILE[i]}">${svg(g.ikon)}</i><span>${g.ad}</span>`, 'oy', '', () => { ses.tik(); baslat(g.id); }, g.ad)));
