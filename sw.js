@@ -1,6 +1,6 @@
 // Yeni sürüm yüklerken yalnızca SURUM numarasını artırın; tabletler kendiliğinden güncellenir.
-const SURUM = 'bilge-4';
-const DOSYALAR = ['./', './index.html', './cizimler.js', './oyunlar.js', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
+const SURUM = 'bilge-5';
+const DOSYALAR = ['./', './index.html', './cizimler.js', './oyunlar.js', './macera.js', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 // ?v= eklenir ki aradaki önbellekler eski dosyayı vermesin. Tek dosya bile inmezse kurulum iptal olur, eski sürüm çalışmaya devam eder.
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(SURUM);
