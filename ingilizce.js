@@ -20,7 +20,7 @@ const EN = {
 const E = t => `{en|${t}}`, enO = () => sec(['Yes!', 'Great!', 'Good job!', 'Super!']);
 // Duyduğun kelimeyi bul
 function enSec(r, st, kume, ciz_, tr, sor, on) {
-  const S = EN[kume], k = Object.keys(S).slice(0, on || 99), q = taze(k), y = al(k.filter(x => x !== q), [1, 1, 2, 3, 3][r.sv - 1]), n = y.length + 1, w = S[q][0];
+  const S = EN[kume], k = Object.keys(S).slice(0, on || 99), q = taze(k), y = al(k.filter(x => x !== q), [1, 1, 2, 3, 3, 4][r.sv - 1]), n = y.length + 1, w = S[q][0];
   const l = kar([q, ...y]).map(x => ({ h: ciz_(x), ok: x === q, m: r.sv < 3 ? `${E(S[x][0] + '.')} ${bas(tr(x))}. ${E(w + '?')}` : E(`This is ${S[x][0].toLowerCase()}. ${w}?`) }));
   const s = secenek(r, l, Math.max(n, 2.6), 1.7, b => { b.insertAdjacentHTML('beforeend', `<span class="soz" lang="en">${w}</span>`); r.kazan(E(`${enO()} ${w}!`) + (r.sv < 3 ? ` ${bas(tr(q))}!` : '')); }, 'kart'); s.style.gap = '4vmin'; st.append(s);
   return r.sv === 1 ? `${E(w + '!')} ${bas(tr(q))} demek. ${E(w + '?')}` : E(sor(w, S[q]));
@@ -31,7 +31,7 @@ const HALE = [['I am thirsty!', 'su', 'Susamış, su içti.'], ['I am hungry!', 
 const SEKEN = { daire: 'circle', kare: 'square', ucgen: 'triangle', yildiz: 'star', kalp: 'heart' };
 OYUN.push(
   { id: 'en_renk', bol: 3, ad: 'Colors', beceri: 'İngilizce renkler', zemin: '#e2d6ff', ikon: kucuk(boya('kirmizi').replace(/<\/?svg[^>]*>/g, ''), 2, 2, .46) + kucuk(boya('sari').replace(/<\/?svg[^>]*>/g, ''), 52, 2, .46) + kucuk(boya('yesil').replace(/<\/?svg[^>]*>/g, ''), 27, 50, .46), kur: (r, st) => enSec(r, st, 'renk', boya, k => RENK[k][0], w => sec([`Where is ${w.toLowerCase()}?`, `Touch ${w.toLowerCase()}!`])) },
-  { id: 'en_sayi', bol: 3, ad: 'Numbers', beceri: 'İngilizce sayılar', zemin: '#ffe9a8', ikon: `<text x="50" y="46" text-anchor="middle" font-size="40" font-weight="800" fill="#2b2350">one</text><text x="50" y="86" text-anchor="middle" font-size="40" font-weight="800" fill="#ef3e4e">two</text>`, kur: (r, st) => enSec(r, st, 'sayi', x => rakam(+x, r.sv < 3), k => SAYI[k], w => sec([`Where is number ${w.toLowerCase()}?`, `Touch number ${w.toLowerCase()}!`]), [3, 5, 5, 10, 10][r.sv - 1]) },
+  { id: 'en_sayi', bol: 3, ad: 'Numbers', beceri: 'İngilizce sayılar', zemin: '#ffe9a8', ikon: `<text x="50" y="46" text-anchor="middle" font-size="40" font-weight="800" fill="#2b2350">one</text><text x="50" y="86" text-anchor="middle" font-size="40" font-weight="800" fill="#ef3e4e">two</text>`, kur: (r, st) => enSec(r, st, 'sayi', x => rakam(+x, r.sv < 3), k => SAYI[k], w => sec([`Where is number ${w.toLowerCase()}?`, `Touch number ${w.toLowerCase()}!`]), [3, 5, 5, 10, 10, 10][r.sv - 1]) },
   { id: 'en_hayvan', bol: 3, ad: 'Animals', beceri: 'İngilizce hayvanlar', zemin: '#cdeeb8', ikon: kucuk(C.kopek.s, 0, 2, .54) + kucuk(C.ordek.s, 46, 44, .54), kur: (r, st) => enSec(r, st, 'hayvan', ciz, k => C[k].ad, nerede) },
   { id: 'en_yemek', bol: 3, ad: 'Food', beceri: 'Süt, ekmek, su gibi temel kelimeler', zemin: '#ffd3c4', ikon: kucuk(C.sut.s, -2, 0, .56) + kucuk(C.ekmek.s, 46, 46, .54), kur: (r, st) => enSec(r, st, 'yemek', ciz, k => C[k].ad, nerede) },
   { id: 'en_meslek', bol: 3, ad: 'Jobs', beceri: 'İngilizce meslekler', zemin: '#ffdcb5', ikon: kucuk(C.asci.s, 0, 0, .56) + kucuk(C.polis.s, 44, 42, .56), kur: (r, st) => enSec(r, st, 'meslek', ciz, k => C[k].ad, nerede) },
@@ -43,6 +43,7 @@ OYUN.push(
       if (r.sv <= 2) { const q = taze(k); l = [q, ...al(k.filter(x => x !== q), r.sv)]; oz = x => x === q; soz = E(`I want ${Y_[q][1]}, please!`) + (r.sv === 1 ? ` ${bas(C[q].ad)} istiyor.` : ''); son = E('Thank you!') + ` ${bas(C[q].ad)}!`; }
       else if (r.sv === 3) { const [c, q, t] = taze(HALE, x => x[1]); l = [q, ...al(HALE.map(x => x[1]).filter(x => x !== q), 2)]; oz = x => x === q; soz = E(c); son = E('Thank you!') + ' ' + t; }
       else if (r.sv === 4) { const [c, d] = al(Object.keys(RENK), 2), [a, b] = al(Object.keys(SEKEN), 2); l = [[a, c], [a, d], [b, c]]; oz = x => x === l[0]; const w = `${EN.renk[c][0].toLowerCase()} ${SEKEN[a]}`; soz = E(`Give me the ${w}, please!`); son = E(`Thank you! A ${w}!`); }
+      else if (r.sv === 6) { const u = al(k, 3); l = [...u, ...al(k.filter(x => !u.includes(x)), 2)]; oz = x => u.includes(x); ist_ = 3; soz = E(`I want ${Y_[u[0]][1]}, ${Y_[u[1]][1]} and ${Y_[u[2]][1]}, please!`); son = E('Thank you!'); }
       else { const [a, b] = al(k, 2); l = [a, b, ...al(k.filter(x => x !== a && x !== b), 2)]; oz = x => x === a || x === b; ist_ = 2; soz = E(`I want ${Y_[a][1]} and ${Y_[b][1]}, please!`); son = E('Thank you!'); }
       const h = { el: kh, kabul: p => p.ok }, p = kar(l).map(x => { const e = el(Array.isArray(x) ? sekil(x[0], x[1]) : ciz(x), 'it kart', boy(Math.max(l.length, 3), 2.7)); e.ok = oz(x); surukle(r, e, [h], () => { e.style.visibility = 'hidden'; canlandir(kh, 'zip'); ses.hup(); if (!--ist_) r.kazan(son); else soyle(E('And?')); }); return e; });
       st.append(kh, sira(...p)); r.ipucu = () => { const e = p.find(x => x.ok && !x.kilit); return e ? [e, kh] : []; }; return soz;
